@@ -9,7 +9,9 @@ import { SalesOverview } from '../../components/admin/SalesOverview'
 import { AnalyticsReports } from '../../components/admin/AnalyticsReports'
 import { useOrderStore } from '../../context/OrderStoreContext'
 import { usePortalData } from '../../context/PortalDataContext'
+import { usePortalSession } from '../../context/PortalSessionContext'
 import { reportTotals } from '../../utils/analytics'
+import { currentGreeting } from '../../utils/greeting'
 import { formatToday } from '../../utils/format'
 import './admin-dashboard.css'
 
@@ -31,6 +33,10 @@ function MetricCard({ metric, icon: Icon }: { metric: DashboardMetric; icon: Luc
 export function AdminPage() {
   const { orders } = useOrderStore()
   const { restaurant } = usePortalData()
+  const { session } = usePortalSession()
+  const firstName = session?.name?.split(' ')[0]
+  const greeting = currentGreeting(firstName)
+  const greetingEmoji = new Date().getHours() < 17 ? '☀' : '🌙'
   const totals = reportTotals(orders)
   const todayStart = new Date(); todayStart.setHours(0, 0, 0, 0)
   const tomorrow = new Date(todayStart); tomorrow.setDate(tomorrow.getDate() + 1)
@@ -49,7 +55,7 @@ export function AdminPage() {
     { label: 'Cancelled orders', value: cancelledToday, change: Math.abs(changePercent(cancelledToday, cancelledYesterday)), comparison: 'vs. yesterday', direction: cancelledToday <= cancelledYesterday ? 'down' : 'up' },
   ]
   return <div className="admin-dashboard">
-    <div className="admin-page-heading"><div><div className="admin-heading-eyebrow">{formatToday(new Date(), 'en-IN').toUpperCase()} <span className="admin-demo-tag">DEMO DATA</span></div><h1>Good morning, Jamie <span aria-hidden="true">☀</span></h1><p>A clear picture of your restaurant, all in one place.</p></div><div className="admin-location-note"><span className="admin-location-dot" /> Demo workspace <span className="location-divider">·</span> {restaurant.name}</div></div>
+    <div className="admin-page-heading"><div><div className="admin-heading-eyebrow">{formatToday(new Date(), 'en-IN').toUpperCase()} <span className="admin-demo-tag">DEMO DATA</span></div><h1>{greeting} <span aria-hidden="true">{greetingEmoji}</span></h1><p>A clear picture of your restaurant, all in one place.</p></div><div className="admin-location-note"><span className="admin-location-dot" /> Demo workspace <span className="location-divider">·</span> {restaurant.name}</div></div>
 
     <section className="admin-metric-grid" aria-label="Today's performance">
       {metrics.map((metric, index) => { const Icon = metricIcons[index]; return <MetricCard key={metric.label} metric={metric} icon={Icon} /> })}

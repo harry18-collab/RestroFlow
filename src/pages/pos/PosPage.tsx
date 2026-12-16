@@ -9,6 +9,7 @@ import { useOrderStore } from '../../context/OrderStoreContext'
 import { usePortalData } from '../../context/PortalDataContext'
 import type { CustomerMenuItem, KitchenOrder, KitchenOrderSource, KitchenOrderStatus, KitchenPaymentMethod, PricedCustomerCartLine } from '../../types'
 import { formatCurrency } from '../../utils/format'
+import '../customer/customer-menu.css'
 import './pos.css'
 
 type PosSource = 'walk-in' | 'zomato' | 'swiggy'

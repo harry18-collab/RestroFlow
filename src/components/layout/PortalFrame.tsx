@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { NavLink, Outlet, useNavigate } from 'react-router-dom'
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { UtensilsCrossed, X, Menu, RotateCcw, LogOut, ChevronRight } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { useOrderStore } from '../../context/OrderStoreContext'
@@ -13,6 +13,7 @@ export function PortalFrame({ portalLabel, navigation, activeBase, customer = fa
   const { resetDemoData } = useOrderStore()
   const { resetPortalData, restaurant } = usePortalData()
   const { session, signOut } = usePortalSession()
+  const { pathname } = useLocation()
   const navigate = useNavigate()
   function handleReset() {
     if (!window.confirm('Restore all RestroFlow demo data to its original sample state?')) return
@@ -35,7 +36,7 @@ export function PortalFrame({ portalLabel, navigation, activeBase, customer = fa
       </div>
     </aside>
     <main className="portal-main">
-      <header className="portal-topbar"><button type="button" className="portal-menu-toggle" aria-label="Open navigation" onClick={() => setMobileOpen(true)}><Menu size={19} /></button><div className="portal-breadcrumb"><span>{portalLabel}</span><i>/</i><strong>{navigation.find((item) => location.pathname === item.to)?.label ?? 'Workspace'}</strong></div><div className="portal-topbar-actions"><span className="portal-topbar-demo">DEMO MODE</span><span className="portal-topbar-date">{new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium' }).format(new Date())}</span></div></header>
+      <header className="portal-topbar"><button type="button" className="portal-menu-toggle" aria-label="Open navigation" onClick={() => setMobileOpen(true)}><Menu size={19} /></button><div className="portal-breadcrumb"><span>{portalLabel}</span><i>/</i><strong>{navigation.find((item) => pathname === item.to)?.label ?? 'Workspace'}</strong></div><div className="portal-topbar-actions"><span className="portal-topbar-demo">DEMO MODE</span><span className="portal-topbar-date">{new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium' }).format(new Date())}</span></div></header>
       <div className="portal-content"><Outlet /></div>
     </main>
   </div>

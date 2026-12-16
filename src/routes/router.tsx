@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import type { ComponentType, LazyExoticComponent } from 'react'
 import { createBrowserRouter, Navigate } from 'react-router-dom'
+import { ErrorBoundary } from '../components/common/ErrorBoundary'
 import { PortalGate } from '../components/common/PortalGate'
 import { AdminLayout } from '../layouts/AdminLayout'
 import { StaffLayout } from '../layouts/StaffLayout'
@@ -42,7 +43,7 @@ export const router = createBrowserRouter([
   { path: '/customer/login', element: login('customer') },
   {
     path: '/admin',
-    element: <PortalGate portal="admin"><AdminLayout/></PortalGate>,
+    element: <ErrorBoundary label="Admin portal"><PortalGate portal="admin"><AdminLayout/></PortalGate></ErrorBoundary>,
     children: [
       { index: true, element: <Navigate to="overview" replace/> },
       { path: 'overview', element: load(AdminOverview) },
@@ -58,7 +59,7 @@ export const router = createBrowserRouter([
   },
   {
     path: '/staff',
-    element: <PortalGate portal="staff"><StaffLayout/></PortalGate>,
+    element: <ErrorBoundary label="Staff portal"><PortalGate portal="staff"><StaffLayout/></PortalGate></ErrorBoundary>,
     children: [
       { index: true, element: <Navigate to="dashboard" replace/> },
       { path: 'dashboard', element: load(StaffDashboard) },
@@ -71,7 +72,7 @@ export const router = createBrowserRouter([
   },
   {
     path: '/customer',
-    element: <PortalGate portal="customer"><CustomerPortalLayout/></PortalGate>,
+    element: <ErrorBoundary label="Customer portal"><PortalGate portal="customer"><CustomerPortalLayout/></PortalGate></ErrorBoundary>,
     children: [
       { index: true, element: <Navigate to="dashboard" replace/> },
       { path: 'dashboard', element: load(CustomerDashboard) },
@@ -80,7 +81,7 @@ export const router = createBrowserRouter([
       { path: 'profile', element: load(CustomerProfile) },
     ],
   },
-  { path: '/menu/:restaurantSlug/:tableId', element: load(CustomerMenuPage) },
+  { path: '/menu/:restaurantSlug/:tableId', element: <ErrorBoundary label="QR menu">{load(CustomerMenuPage)}</ErrorBoundary> },
   { path: '/admin/*', element: <Navigate to="/admin/overview" replace/> },
   { path: '/staff/*', element: <Navigate to="/staff/dashboard" replace/> },
   { path: '/customer/*', element: <Navigate to="/customer/dashboard" replace/> },
